@@ -1,0 +1,23 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//DnA Wedding//Trichy reception//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Akshita & Derin's Reception
+X-WR-TIMEZONE:Asia/Kolkata
+BEGIN:VEVENT
+UID:reception-trichy-2027-02-12@dna-wedding.vercel.app
+DTSTAMP:20261220T000000Z
+DTSTART:20270212T123000Z
+DTEND:20270212T163000Z
+SUMMARY:Akshita & Derin · Wedding Reception
+LOCATION:Chakra Hall\, Tiruchirappalli\, Tamil Nadu\, India
+DESCRIPTION:Join us for an evening of good food\, music and blessings as we
+  celebrate the beginning of a new chapter.\n\nFriday\, 12 February 2027 ·
+  6 pm onwards\n\nVenue: Chakra Hall\, Tiruchirappalli\nMap: https://maps.a
+ pp.goo.gl/Wi3FGgGwVPyCMAb49\n\nhttps://dna-wedding.vercel.app/trichy
+URL:https://dna-wedding.vercel.app/trichy
+STATUS:CONFIRMED
+TRANSP:OPAQUE
+END:VEVENT
+END:VCALENDAR
