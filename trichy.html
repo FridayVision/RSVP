@@ -817,6 +817,35 @@
     #rsvp .input.num { width: 52px; text-align: center; border: 0; border-inline: 1px solid rgba(184,137,42,.5); padding: 0; height: 48px; font-family: var(--display); font-size: 1.4rem; font-variant-numeric: tabular-nums; -webkit-text-stroke: 0; }
     @media (max-width: 460px) { .counts { grid-template-columns: 1fr; } }
 
+    /* Readable for every guest: form labels in sentence case at 14px, helper text 15px, the submit at 16px, every control 44px tall */
+    #rsvp .label, #rsvp .count .label { font-size: 14px; letter-spacing: .03em; text-transform: none; line-height: 1.35; }
+    #rsvp .msg { font-size: 15px; line-height: 1.4; }
+    .msg.hint { visibility: visible; color: var(--muted); -webkit-text-stroke: 0 !important; }
+    .req-note { font-size: 15px; }
+    #rsvp #btn-submit { font-size: 16px; letter-spacing: .12em; }
+    #rsvp .input { min-height: 46px; }
+    #rsvp .input.num { min-height: 0; }
+    .link { display: inline-flex; align-items: center; min-height: 44px; padding: 0 4px; }
+    .form-title { margin: 0 0 18px; font-family: var(--display); font-style: italic; font-weight: 400; font-size: clamp(1.6rem, 3vw, 2rem); line-height: 1.15; color: var(--silk-red); text-align: center; outline: none; }
+    .state:focus { outline: none; }
+    .cd-label { font-size: 14px; letter-spacing: .14em; }
+    @media (max-width: 500px) { .cd-label { font-size: 12.5px; letter-spacing: .06em; } }
+    .stub-gcal { position: relative; z-index: 5; display: inline-flex; align-items: center; min-height: 44px; margin-top: 10px; padding: 0 4px;
+      font-family: var(--text); font-size: 12px; letter-spacing: .08em; white-space: nowrap; text-transform: uppercase; color: var(--marigold-on-red);
+      text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 5px; }
+    .stub-gcal:hover { color: #fff; }
+    .stub-cal-note { margin-top: 8px; }
+
+    /* Desktop: the reception card spreads into two columns, the couple beside the details */
+    @media (min-width: 900px) {
+      .ceremonies.solo { max-width: 940px; }
+      .ceremonies.solo .more-body { max-width: none; display: grid; grid-template-columns: 1fr 1fr; column-gap: clamp(40px, 5vw, 72px); align-items: center; padding-top: 28px; }
+      .ceremonies.solo .cer-art.couple { grid-column: 1; grid-row: 1 / span 4; height: clamp(340px, 34vw, 440px); margin: 0 auto; }
+      .ceremonies.solo .more-body > :not(.cer-art) { grid-column: 2; }
+      .ceremonies.solo .facts { padding-top: 22px; }
+      .ceremonies.solo .map-link { justify-self: center; }
+    }
+
     /* Blessings: the family's closing, quiet and centred like the foot of their letter */
     #blessings { padding-block: clamp(64px, 8vw, 112px); text-align: center; background: linear-gradient(180deg, var(--ground), #F7EBD2); }
     .blessings { display: grid; justify-items: center; gap: clamp(22px, 3vw, 30px); max-width: 640px; }
@@ -928,7 +957,7 @@
                   <li><b class="caps">Time</b><span>Evening, from 6 pm onwards</span></li>
                   <li><b class="caps">Venue</b><span>Chakra Hall<br>Tiruchirappalli, Tamil Nadu</span></li>
                 </ul>
-                <a class="text-link map-link" href="https://maps.app.goo.gl/Wi3FGgGwVPyCMAb49" target="_blank" rel="noopener">Link to location</a>
+                <a class="text-link map-link" href="https://maps.app.goo.gl/Wi3FGgGwVPyCMAb49" target="_blank" rel="noopener">Open in Google Maps</a>
                 <p>Join us for an evening of good food, music and blessings as we celebrate the beginning of a new chapter.</p>
               </div></div>
             </div>
@@ -975,12 +1004,13 @@
           </div>
 
           <div id="rsvp-form-wrap" hidden>
-            <form id="rsvp-form" autocomplete="off" novalidate>
+            <form id="rsvp-form" autocomplete="off" novalidate aria-labelledby="form-title">
+              <h3 class="form-title" id="form-title" tabindex="-1">Who&rsquo;s coming?</h3>
               <p class="req-note"><span class="req" aria-hidden="true">*</span> Required</p>
               <div class="field">
                 <label class="label" for="f-name">Full name <span class="req" aria-hidden="true">*</span></label>
-                <input class="input" type="text" id="f-name" required placeholder="Your full name" />
-                <span class="msg">Tell us your name so we know who's coming.</span>
+                <input class="input" type="text" id="f-name" required placeholder="Your full name" aria-describedby="m-name" />
+                <span class="msg" id="m-name">Tell us your name so we know who's coming.</span>
               </div>
               <div class="field">
                 <label class="label" for="f-phone">WhatsApp number <span class="req" aria-hidden="true">*</span></label>
@@ -1003,9 +1033,9 @@
                     <option value="+852">🇭🇰 +852</option>
                     <option value="+94">🇱🇰 +94</option>
                   </select>
-                  <input class="input" type="tel" id="f-phone" required placeholder="Numbers only" inputmode="numeric" autocomplete="tel-national" />
+                  <input class="input" type="tel" id="f-phone" required placeholder="Numbers only" inputmode="numeric" autocomplete="tel-national" aria-describedby="m-phone" />
                 </div>
-                <span class="msg">Enter digits only, without the country code. India 10 digits, Singapore 8.</span>
+                <span class="msg" id="m-phone">Enter digits only, without the country code. India 10 digits, Singapore 8.</span>
               </div>
               <fieldset class="field" id="count-row">
                 <legend class="label">How many of you are coming?</legend>
@@ -1014,7 +1044,7 @@
                     <span class="label" id="l-adults">Adults</span>
                     <div class="stepper" role="group" aria-labelledby="l-adults">
                       <button type="button" class="step" data-for="f-adults" data-step="-1" aria-label="One fewer adult"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10"/></svg></button>
-                      <input class="input num" type="text" id="f-adults" value="1" data-min="1" data-max="10" inputmode="numeric" aria-labelledby="l-adults" />
+                      <input class="input num" type="text" id="f-adults" value="1" data-min="1" data-max="10" inputmode="numeric" aria-labelledby="l-adults" aria-describedby="m-count" />
                       <button type="button" class="step" data-for="f-adults" data-step="1" aria-label="One more adult"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M8 3v10"/></svg></button>
                     </div>
                   </div>
@@ -1022,12 +1052,12 @@
                     <span class="label" id="l-kids">Children under 12</span>
                     <div class="stepper" role="group" aria-labelledby="l-kids">
                       <button type="button" class="step" data-for="f-kids" data-step="-1" aria-label="One fewer child"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10"/></svg></button>
-                      <input class="input num" type="text" id="f-kids" value="0" data-min="0" data-max="10" inputmode="numeric" aria-labelledby="l-kids" />
+                      <input class="input num" type="text" id="f-kids" value="0" data-min="0" data-max="10" inputmode="numeric" aria-labelledby="l-kids" aria-describedby="m-count" />
                       <button type="button" class="step" data-for="f-kids" data-step="1" aria-label="One more child"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M8 3v10"/></svg></button>
                     </div>
                   </div>
                 </div>
-                <span class="msg">Count yourself in the adults.</span>
+                <span class="msg hint" id="m-count">One reply per family: count everyone coming, including yourself.</span>
               </fieldset>
               <div class="form-actions">
                 <button class="btn" type="submit" id="btn-submit">Confirm attendance</button>
@@ -1042,7 +1072,7 @@
               <div class="tc-stub-stack" id="tc-stub-stack">
                 <div class="stub-wrap">
                   <div class="stub-card">
-                    <p class="stub-admit" id="tc-admit-final">You’re in!!</p>
+                    <p class="stub-admit" id="tc-admit-final">You’re in!</p>
                     <p class="stub-title">DnA</p>
                     <p class="stub-subtitle">Reception '27</p>
                     <div class="stub-rule"></div>
@@ -1056,12 +1086,13 @@
                     </div>
                     <div class="stub-field-row">
                       <span class="stub-lbl">Venue</span>
-                      <span class="stub-val stub-venue"><svg class="pin" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.6"/></svg><span class="stub-venue-name">Chakra Hall</span><em>Tiruchirappalli</em><a class="stub-venue-link" href="https://maps.app.goo.gl/Wi3FGgGwVPyCMAb49" target="_blank" rel="noopener">Link to the venue</a></span>
+                      <span class="stub-val stub-venue"><svg class="pin" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.6"/></svg><span class="stub-venue-name">Chakra Hall</span><em>Tiruchirappalli</em><a class="stub-venue-link" href="https://maps.app.goo.gl/Wi3FGgGwVPyCMAb49" target="_blank" rel="noopener">Open in Google Maps</a></span>
                     </div>
                     <div class="stub-rule"></div>
                     <!-- Save the date: the reception as a calendar file, downloaded and opened into any calendar -->
                     <a class="stub-cal" href="trichy.ics" download="DnA-Reception-Trichy.ics"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="1.5"/><path d="M3.5 9.5h17M8 3v4M16 3v4M12 12.5v5M9.5 15h5"/></svg>Add to calendar</a>
-                    <p class="stub-cal-note">Tap to download the date, then open the file to save it to your calendar. The venue and map pin come with it.</p>
+                    <a class="stub-gcal" href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=Akshita+%26+Derin+%C2%B7+Wedding+Reception&amp;dates=20270212T123000Z/20270212T163000Z&amp;location=Chakra+Hall%2C+Tiruchirappalli%2C+Tamil+Nadu&amp;details=Friday+12+February+2027%2C+6+pm+onwards.+Map%3A+https%3A%2F%2Fmaps.app.goo.gl%2FWi3FGgGwVPyCMAb49" target="_blank" rel="noopener">Add to Google Calendar</a>
+                    <p class="stub-cal-note">Opened from WhatsApp? Use Google Calendar.</p>
                   </div>
                   <div class="stub-glare" aria-hidden="true"></div>
 
@@ -1772,7 +1803,7 @@
     }
     function tick() {
       var d = Math.max(0, TARGET - Date.now());
-      cells('cd-days',  String(Math.floor(d / 864e5)).padStart(3, '0'));
+      cells('cd-days',  String(Math.floor(d / 864e5)));
       cells('cd-hours', String(Math.floor((d % 864e5) / 36e5)).padStart(2, '0'));
       cells('cd-mins',  String(Math.floor((d % 36e5) / 6e4)).padStart(2, '0'));
       cells('cd-secs',  String(Math.floor((d % 6e4) / 1e3)).padStart(2, '0'));
@@ -1873,13 +1904,17 @@
     /* ── RSVP flow ─────────────────────────────────────────── */
     var choice = $('#rsvp-choice'), formWrap = $('#rsvp-form-wrap');
     function show(n) { n.hidden = false; }
+    $$('.state').forEach(function (st) { st.tabIndex = -1; });
+    function reveal(n) { show(n); n.focus({ preventScroll: true }); }
     function hide(n) { n.hidden = true; }
     var attending = 'yes';
     function showForm(ans) {
       attending = ans === 'no' ? 'no' : 'yes';
       $('#count-row').hidden = attending === 'no';
       $('#btn-submit').textContent = submitLabel();
+      $('#form-title').textContent = attending === 'no' ? 'Sorry you can\u2019t make it' : 'Who\u2019s coming?';
       hide(choice); hide($('#state-decline')); hide($('#state-registered')); show(formWrap); warmTicket();
+      $('#form-title').focus({ preventScroll: true });
     }
     function submitLabel() { return attending === 'no' ? 'Send my reply' : 'Confirm attendance'; }
     // While the guest fills the form: wake the Apps Script (a cold script adds seconds to the first save) and
@@ -1945,7 +1980,7 @@
       var name = $('#f-name'), phone = $('#f-phone');
       if (![name, phone].map(validate).every(Boolean)) {
         var bad = $('.input.err');
-        if (bad) bad.scrollIntoView({ block: 'center', behavior: reduce ? 'auto' : 'smooth' });
+        if (bad) { bad.scrollIntoView({ block: 'center', behavior: reduce ? 'auto' : 'smooth' }); bad.focus({ preventScroll: true }); }
         return;
       }
       var yes = attending === 'yes';
@@ -1971,12 +2006,12 @@
         var reply = await res.json();
         if (reply && reply.duplicate) {   // this number has already RSVP'd
           btn.disabled = false; btn.textContent = submitLabel(); btn.classList.remove('sending'); btn.removeAttribute('aria-busy');
-          hide(formWrap); show($('#state-registered')); return;
+          hide(formWrap); reveal($('#state-registered')); return;
         }
         if (!reply || reply.ok !== true) throw new Error((reply && reply.error) || 'not saved');
         if (!yes) {   // regrets saved: thank them, no ticket
           btn.disabled = false; btn.textContent = submitLabel(); btn.classList.remove('sending'); btn.removeAttribute('aria-busy');
-          hide(formWrap); show($('#state-decline')); $('#state-decline').scrollIntoView({ block: 'center', behavior: reduce ? 'auto' : 'smooth' }); return;
+          hide(formWrap); reveal($('#state-decline')); $('#state-decline').scrollIntoView({ block: 'center', behavior: reduce ? 'auto' : 'smooth' }); return;
         }
         $('#stub-guests').textContent = adults + (adults === 1 ? ' adult' : ' adults') + (kids ? ' · ' + kids + (kids === 1 ? ' child' : ' children') : '');
         // Saved: issue the guest's ticket, burst, then the petal shower
@@ -1987,7 +2022,7 @@
           var bow = new Image(); bow.className = 'stub-bow'; bow.src = 'assets/images/black-bow.webp'; bow.width = 300; bow.height = 447; bow.alt = ''; bow.setAttribute('aria-hidden', 'true');
           wrapEl.appendChild(bow);
         }
-        hide(formWrap); show($('#state-success'));
+        hide(formWrap); reveal($('#state-success'));
         $('#state-success').scrollIntoView({ block: 'start', behavior: reduce ? 'auto' : 'smooth' });   // land on the ticket's top, not mid-stub
         var tcStack = document.getElementById('tc-stub-stack');
         if (tcStack) tcStack.classList.add('show');
@@ -1996,7 +2031,7 @@
         setTimeout(function () { petals(small ? 36 : 90); }, small ? 1100 : 320);
       } catch (_) {
         btn.disabled = false; btn.textContent = submitLabel(); btn.classList.remove('sending'); btn.removeAttribute('aria-busy');
-        hide(formWrap); show($('#state-error'));
+        hide(formWrap); reveal($('#state-error'));
       } finally {
         clearTimeout(timer);
       }
