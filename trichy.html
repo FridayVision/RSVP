@@ -858,6 +858,16 @@
     .bl-sign .nb { white-space: nowrap; }
     .bl-rule { width: 64px; height: 1px; background: #B8892A; position: relative; }
     .bl-rule::after { content: ''; position: absolute; left: 50%; top: 50%; width: 6px; height: 6px; background: #C8921E; transform: translate(-50%, -50%) rotate(45deg); }
+  
+    /* Trichy: the story text is left out; the sketches stand alone, centred, dissolving into the cream on every side */
+    .story.split.solo { display: block; }
+    @media (min-width: 760px) {
+      .story.split.solo .photos { position: relative; left: auto; top: auto; bottom: auto; margin: 0 auto;
+        width: min(680px, 88vw); height: clamp(460px, 62vh, 640px);
+        -webkit-mask-image: linear-gradient(90deg, transparent, #000 16%, #000 84%, transparent), linear-gradient(180deg, transparent, #000 14%, #000 86%, transparent);
+        mask-image: linear-gradient(90deg, transparent, #000 16%, #000 84%, transparent), linear-gradient(180deg, transparent, #000 14%, #000 86%, transparent);
+        -webkit-mask-composite: source-in; mask-composite: intersect; }
+    }
   </style>
 </head>
 <body>
@@ -919,22 +929,13 @@
     <!-- ═══ STORY ═══ -->
     <section id="story" class="section">
       <div class="wrap">
-        <div class="story split">
+        <div class="story split solo">
           <figure class="photos">
             <div class="slide"><img src="assets/images/story-5.webp" loading="lazy" decoding="async" alt="Pencil sketch of Derin and Akshita holding a Friendship Goals sign" /></div>
             <div class="slide"><img src="assets/images/story-5.webp" data-src="assets/images/story-4.webp" loading="lazy" decoding="async" alt="Pencil sketch of Derin and Akshita hugging and smiling" /></div>
             <div class="slide"><img src="assets/images/story-5.webp" data-src="assets/images/story-3.webp" loading="lazy" decoding="async" alt="Pencil sketch of Derin and Akshita in a saree and veshti" /></div>
             <div class="slide"><img src="assets/images/story-5.webp" data-src="assets/images/story-1.webp" loading="lazy" decoding="async" alt="Pencil sketch of Derin and Akshita by the Marina Bay waterfront" /></div>
           </figure>
-          <div class="tell">
-            <svg class="rule-diamond" viewBox="0 0 240 16" aria-hidden="true"><path d="M0 8 H106 M134 8 H240" stroke="#C8921E" stroke-width="1"/><path d="M120 1 L127 8 L120 15 L113 8 Z" fill="#C8921E"/></svg>
-            <h2 class="h-display">The <em>story</em></h2>
-            <div class="story-text">
-              <p class="story-body drop">Some stories take time to write themselves. Ours began when we were just twelve years old in Besant Nagar, starting out as best friends who shared every stage of growing up. Through every chapter of life, our bond deepened and grew into something neither could quite explain.</p>
-              <p class="story-body">Eight years later, we naturally (wink wink) decided to take a step forward in our journey. Fast-forward through a big move to Singapore, countless shared memories, and years of dating, and we're still each other's favorite person.</p>
-            <p class="story-body close-b"><span class="lead">And now, with hearts full of gratitude and joy,</span> we are ready to say forever and we want you there when we do.</p>
-            </div>
-          </div>
         </div>
       </div>
     </section>
